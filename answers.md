@@ -42,6 +42,117 @@ Blameless review after an outage → Continual Learning (The Third Way).
 Releasing small changes every day instead of quarterly → Flow (The First Way).
 
 
+## PART 2, Task 1
+COMMANDS:
+mkdir -p ~/assignment/linux/data/reports ~/assignment/linux/data/archive
+ls -R ~/assignment/linux
+
+OUTPUTS:
+home/payalkhatri/assignment/linux:
+data
+
+/home/payalkhatri/assignment/linux/data:
+archive  reports
+
+/home/payalkhatri/assignment/linux/data/archive:
+
+/home/payalkhatri/assignment/linux/data/reports:
+
+
+EXPLANATION:
+
+
+## PART 2, Task 2
+COMMANDS:
+cd ~/assignment/linux
+touch report.txt run.sh
+chmod 640 report.txt
+chmod 754 run.sh
+ls -l
+
+OUTPUTS:
+total 4
+drwxrwxr-x 4 payalkhatri payalkhatri 4096 نومبر  28 17:23 data
+-rw-r----- 1 payalkhatri payalkhatri    0 نومبر  28 17:29 report.txt
+-rwxr-xr-- 1 payalkhatri payalkhatri    0 نومبر  28 17:29 run.sh
+
+EXPLANATION:
+eport.txt (640 / rw-r-----): Owner can read and write (6); Group can only read (4); Others have no permissions (0).
+
+run.sh (754 / rwxr-xr--): Owner can read, write, and execute (7); Group can read and execute (5); Others can only read (4).
+![Part 2 Task 2](screenshots/p2t2.png)
+
+
+## PART 2, Task 3
+COMMANDS:
+grep "ERROR" server.log | wc -l
+grep "WARN" server.log | wc -l
+grep "ERROR" server.log | grep "disk"
+
+OUTPUTS:
+5
+2
+ERROR disk full
+ERROR disk full
+ERROR disk full
+
+EXPLANATION:
+
+## PART 2, Task 4
+COMMANDS:
+sleep 600 &
+ps
+kill 6996
+
+sleep 600 &
+ps
+kill -9 7005
+
+OUTPUTS:
+[1] 6996
+PID TTY          TIME CMD
+   2077 pts/0    00:00:00 bash
+   6996 pts/0    00:00:00 sleep
+   6997 pts/0    00:00:00 ps
+
+2] 7005
+[1]   Terminated              sleep 600
+<pre> PID TTY          TIME CMD
+   2077 pts/0    00:00:00 bash
+   7005 pts/0    00:00:00 sleep
+   7006 pts/0    00:00:00 ps
+</pre>
+[2]+  Killed                  sleep 600
+
+
+EXPLANATION:
+Plain kill sends SIGTERM (15), which politely asks a process to clean up resources and exit gracefully; use it first for normal shutdowns. kill -9 sends SIGKILL (9), which immediately forces the kernel to terminate the process without cleanup; use it only when a process is frozen and ignores SIGTERM.
+
+
+## PART 2, Task 5
+COMMANDS:
+whoami
+groups
+sudo apt update
+
+OUTPUTS:
+payalkhatri
+payalkhatri sudo
+[sudo] password for payalkhatri: 
+Hit:1 http://security.ubuntu.com/ubuntu jammy-security InRelease               
+Hit:2 http://us.archive.ubuntu.com/ubuntu jammy InRelease                      
+Hit:3 http://us.archive.ubuntu.com/ubuntu jammy-updates InRelease
+Hit:4 http://us.archive.ubuntu.com/ubuntu jammy-backports InRelease
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+659 packages can be upgraded. Run 'apt list --upgradable' to see them.
+
+
+EXPLANATION:
+Using sudo grants elevated privileges only for a single command, limiting the blast radius of accidental typos (like rm -rf) and keeping an audit trail, whereas staying logged in as root leaves the entire system vulnerable to mistakes or malicious scripts.
+
+
 ## PART 3, Task 1
 
 COMMANDS:
@@ -75,5 +186,16 @@ Untracked files:
 
 nothing added to commit but untracked files present (use "git add" to track)
 
+
+EXPLANATION:
+
+
+
+
+
+## PART 2, Task 3
+COMMANDS:
+
+OUTPUTS:
 
 EXPLANATION:
