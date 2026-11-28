@@ -190,7 +190,68 @@ nothing added to commit but untracked files present (use "git add" to track)
 EXPLANATION:
 
 
+## PART 3, Task 3
+COMMANDS:
+echo "# DevOps Assignment 1" >> README.md
+git status
+git add README.md
+git status
+git commit -m "Update README.md with title"
+git status
 
+OUTPUTS:
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   README.md
+
+[main b09305c] Update README.md with title
+ 1 file changed, 1 insertion(+)
+
+On branch main
+nothing to commit, working tree clean
+
+EXPLANATION:
+
+
+## PART 3, Task 4
+COMMANDS:
+git remote set-url origin git@github.com:payalkhatri2004-create/devops-assignment-1.git
+git push -u origin main
+
+git remote -v
+git log --oneline
+
+OUTPUTS:
+Enumerating objects: 16, done.
+Counting objects: 100% (16/16), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (13/13), done.
+Writing objects: 100% (16/16), 136.37 KiB | 569.00 KiB/s, done.
+Total 16 (delta 4), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (4/4), done.
+To github.com:payalkhatri2004-create/devops-assignment-1.git
+ * [new branch]      main -> main
+Branch 'main' set up to track remote branch 'main' from 'origin'.
+
+origin	git@github.com:payalkhatri2004-create/devops-assignment-1.git (fetch)
+origin	git@github.com:payalkhatri2004-create/devops-assignment-1.git (push)
+
+b09305c (HEAD -> main, origin/main) Update README.md with title
+9edbe7f Complete Part 2: Linux command line tasks and screenshots
+31f0341 Complete Part 1: DevOps concepts
+03f6389 Initial commit: add README, answers.md, and .gitignore
+
+
+EXPLANATION:
 
 
 ## PART 2, Task 3
