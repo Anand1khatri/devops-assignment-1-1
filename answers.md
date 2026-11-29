@@ -375,9 +375,223 @@ To github.com:payalkhatri2004-create/devops-assignment-1.git
 Issue link:https://github.com/payalkhatri2004-create/devops-assignment-1/issues/1
 EXPLANATION:
 
-## PART 4, Task 5
+## PART 5, Task 1
+COMMANDS:
+sudo apt install -y apache2
+sudo systemctl status apache2 --no-pager
+sudo systemctl stop apache2
+sudo systemctl status apache2 --no-pager
+sudo systemctl start apache2
+sudo systemctl enable apache2
+systemctl is-enabled apache2
+sudo journalctl -u apache2 --since today --no-pager
+
+
+OUTPUTS:
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+apache2 is already the newest version (2.4.52-1ubuntu4.28).
+The following package was automatically installed and is no longer required:
+  systemd-hwe-hwdb
+Use 'sudo apt autoremove' to remove it.
+0 upgraded, 0 newly installed, 0 to remove and 659 not upgraded.
+
+ apache2.service - The Apache HTTP Server
+     Loaded: loaded (/lib/systemd/system/apache2.service; enabled; vendor preset: enabled)
+     Active: active (running) since Sun 2026-11-29 14:56:03 PKT; 2min 22s ago
+       Docs: https://httpd.apache.org/docs/2.4/
+   Main PID: 10619 (apache2)
+      Tasks: 55 (limit: 9442)
+     Memory: 5.3M
+        CPU: 230ms
+     CGroup: /system.slice/apache2.service
+             ├─10619 /usr/sbin/apache2 -k start
+             ├─10620 /usr/sbin/apache2 -k start
+             └─10621 /usr/sbin/apache2 -k start
+
+نومبر 29 14:56:03 Payalkhatri systemd[1]: Starting The Apache HTTP Server...
+نومبر 29 14:56:03 Payalkhatri systemd[1]: Started The Apache HTTP Server.
+Hint: Some lines were ellipsized, use -l to show in full.
+
+
+○ apache2.service - The Apache HTTP Server
+     Loaded: loaded (/lib/systemd/system/apache2.service; enabled; vendor preset: enabled)
+     Active: inactive (dead) since Sun 2026-11-29 14:58:43 PKT; 8s ago
+       Docs: https://httpd.apache.org/docs/2.4/
+    Process: 11321 ExecStop=/usr/sbin/apachectl graceful-stop (code=exited, status=0/SUCCESS)
+   Main PID: 10619 (code=exited, status=0/SUCCESS)
+        CPU: 342ms
+
+نومبر 29 14:56:03 Payalkhatri systemd[1]: Starting The Apache HTTP Server...
+نومبر 29 14:56:03 Payalkhatri systemd[1]: Started The Apache HTTP Server.
+نومبر 29 14:58:43 Payalkhatri systemd[1]: Stopping The Apache HTTP Server...
+نومبر 29 14:58:43 Payalkhatri systemd[1]: apache2.service: Deactivated su…ly.
+نومبر 29 14:58:43 Payalkhatri systemd[1]: Stopped The Apache HTTP Server.
+Hint: Some lines were ellipsized, use -l to show in full.
+
+
+EXPLANATION:
+systemctl start launches a service immediately for the current session only. systemctl enable configures the service to start automatically every time the system boots, without necessarily starting it right now.
+
+
+## PART 5, Task 2
+COMMANDS:
+export APP_ENV=staging
+echo $APP_ENV
+printenv APP_ENV
+
+OUTPUTS:
+staging
+staging
+
+
+EXPLANATION:
+The variable is empty in the new terminal because export only makes it available to the current shell session and its child processes. To make it permanent across all new terminals, add export APP_ENV=staging to ~/.bashrc.
+
+## PART 5, Task 3
+COMMANDS:
+hostname -I
+ls -l ~/.ssh/
+ssh-copy-id $USER@localhost
+ssh $USER@localhost
+exit
+echo "Hello from Anand" > ~/hello-from-anand.txt
+scp ~/hello-from-anand.txt $USER@localhost:~/copied-hello-from-anand.txt
+cat ~/.ssh/authorized_keys
+
+OUTPUTS:
+10.0.2.15 
+
+total 16
+-rw------- 1 payalkhatri payalkhatri 419 نومبر  28 16:20 id_ed25519
+-rw-r--r-- 1 payalkhatri payalkhatri 107 نومبر  28 16:20 id_ed25519.pub
+-rw------- 1 payalkhatri payalkhatri 978 نومبر  28 16:27 known_hosts
+-rw-r--r-- 1 payalkhatri payalkhatri 142 نومبر  28 16:24 known_hosts.old
+
+he authenticity of host 'localhost (127.0.0.1)' can't be established.
+ED25519 key fingerprint is SHA256:Rl1wnFF9bLNe5dPhv+dJ8tUTFSFk+P6u9LcJQY59yyE.
+This key is not known by any other names
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+/usr/bin/ssh-copy-id: INFO: attempting to log in with the new key(s), to filter out any that are already installed
+/usr/bin/ssh-copy-id: INFO: 1 key(s) remain to be installed -- if you are prompted now it is to install the new keys
+payalkhatri@localhost's password: 
+
+Number of key(s) added: 1
+
+Now try logging into the machine, with:   "ssh 'payalkhatri@localhost'"
+and check to make sure that only the key(s) you wanted were added.
+
+Welcome to Ubuntu 22.04.1 LTS (GNU/Linux 6.8.0-149-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/advantage
+
+670 updates can be applied immediately.
+527 of these updates are standard security updates.
+To see these additional updates run: apt list --upgradable
+
+New release '24.04.5 LTS' available.
+Run 'do-release-upgrade' to upgrade to it.
+
+Last login: Sat Nov 28 02:25:52 2026
+
+logout
+Connection to localhost closed.
+
+hello-from-payal.txt                            100%   17     2.7KB/s   00:00    
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDXwluFLT00LQKWEfoPSKFZHUIlUZ3UycItO8R/NCAQK payalkhatri2004@gmail.com
+
+EXPLANATION:
+The private key (~/.ssh/id_ed25519) must always stay secret. If it is shared or leaked, anyone possessing it can log into any server where your corresponding public key is authorized without needing a password.
+
+
+## PART 6, Task 1
+COMMANDS:
+cat << 'EOF' > ~/devops-assignment-1/scripts/sys_report.sh
+#!/bin/bash
+HOST=$(hostname)
+TODAY=$(date +%Y-%m-%d)
+
+echo "Hostname: $HOST"
+echo "Date: $TODAY"
+echo "Current User: $USER"
+echo "Disk Usage of /:"
+df -h /
+EOF
+
+chmod +x ~/devops-assignment-1/scripts/sys_report.sh
+~/devops-assignment-1/scripts/sys_report.sh
+
+OUTPUTS:
+Hostname: Payalkhatri
+Date: 2026-11-29
+Current User: payalkhatri
+Disk Usage of /:
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda3       102G   12G   85G  13% /
+
+
+EXPLANATION:
+
+
+## PART 6, Task 2
+COMMANDS:
+cat << 'EOF' > ~/devops-assignment-1/scripts/backup_linux.sh
+#!/bin/bash
+SRC="$HOME/assignment/linux"
+BACKUP_DIR="$HOME/assignment/backups"
+TIMESTAMP=$(date +%Y-%m-%d-%H%M)
+
+if [ ! -d "$SRC" ]; then
+    echo "Error: Source folder $SRC does not exist." >&2
+    exit 1
+fi
+
+mkdir -p "$BACKUP_DIR"
+ARCHIVE="$BACKUP_DIR/linux-$TIMESTAMP.tar.gz"
+tar -czf "$ARCHIVE" -C "$HOME/assignment" linux
+echo "Backup created: $ARCHIVE"
+EOF
+
+chmod +x ~/devops-assignment-1/scripts/backup_linux.sh
+
+# Case 1: Normal run
+~/devops-assignment-1/scripts/backup_linux.sh
+echo $?
+tar -tzf ~/assignment/backups/linux-*.tar.gz
+
+# Case 2: Missing source folder
+mv ~/assignment/linux ~/assignment/linux_temp
+~/devops-assignment-1/scripts/backup_linux.sh
+echo $?
+
+# Restore the folder
+mv ~/assignment/linux_temp ~/assignment/linux
+
+OUTPUTS:
+Backup created: /home/payalkhatri/assignment/backups/linux-2026-11-29-1531.tar.gz
+0
+
+linux/
+linux/run.sh
+linux/report.txt
+linux/data/
+linux/data/reports/
+linux/data/archive/
+linux/server.log
+
+Error: Source folder /home/payalkhatri/assignment/linux does not exist.
+1
+
+
+EXPLANATION:
+
+## PART 6, Task 3
 COMMANDS:
 
 OUTPUTS:
 
 EXPLANATION:
+
