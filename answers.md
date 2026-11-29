@@ -353,9 +353,26 @@ EXPLANATION:
 
 ## PART 4, Task 4
 COMMANDS:
+cd ~/devops-assignment-1
+git add answers.md
+git commit -m "Complete Part 4 and add Part 6 notes placeholder. Closes #1"
+git push
 
 OUTPUTS:
+main 57a2746] Complete Part 4 and add Part 6 notes placeholder. Closes #1
+ 1 file changed, 105 insertions(+), 1 deletion(-)
 
+Enumerating objects: 23, done.
+Counting objects: 100% (23/23), done.
+Delta compression using up to 4 threads
+Compressing objects: 100% (15/15), done.
+Writing objects: 100% (21/21), 2.70 KiB | 120.00 KiB/s, done.
+Total 21 (delta 8), reused 0 (delta 0), pack-reused 0
+remote: Resolving deltas: 100% (8/8), completed with 1 local object.
+To github.com:payalkhatri2004-create/devops-assignment-1.git
+   fce6d49..57a2746  main -> main
+
+Issue link:https://github.com/payalkhatri2004-create/devops-assignment-1/issues/1
 EXPLANATION:
 
 ## PART 4, Task 5
