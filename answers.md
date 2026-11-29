@@ -254,7 +254,111 @@ b09305c (HEAD -> main, origin/main) Update README.md with title
 EXPLANATION:
 
 
-## PART 2, Task 3
+## PART 4, Task 1
+COMMANDS:
+git checkout -b add-notes
+echo "First note" > notes.md
+git add notes.md
+git commit -m "Add notes.md"
+
+echo "Second note" >> notes.md
+git add notes.md
+git commit -m "Update notes.md with second line"
+
+git checkout main
+git merge add-notes
+git branch -d add-notes
+git log --oneline --graph
+
+OUTPUTS:
+Switched to a new branch 'add-notes'
+[add-notes f41685d] Add notes.md
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.md
+
+ second line"
+[add-notes d4a56a9] Update notes.md with second line
+ 1 file changed, 1 insertion(+)
+
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+
+Updating fce6d49..d4a56a9
+Fast-forward
+ notes.md | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 notes.md
+Deleted branch add-notes (was d4a56a9).
+
+* d4a56a9 (HEAD -> main) Update notes.md with second line
+* f41685d Add notes.md
+* fce6d49 (origin/main) Complete Part 3: Git and GitHub setup
+* b09305c Update README.md with title
+* 9edbe7f Complete Part 2: Linux command line tasks and screenshots
+* 31f0341 Complete Part 1: DevOps concepts
+* 03f6389 Initial commit: add README, answers.md, and .gitignore
+
+EXPLANATION:
+Yes, it was a fast-forward merge because no new commits were made on main after add-notes was created, so Git simply moved the main pointer forward to match add-notes.
+
+
+## PART 4, Task 2
+COMMANDS:
+echo "Hello from main" > greeting.txt
+git add greeting.txt
+git commit -m "Add greeting.txt"
+
+git checkout -b branch-a
+echo "Hello from A" > greeting.txt
+git add greeting.txt
+git commit -m "Change greeting to A"
+
+git checkout main
+git checkout -b branch-b
+echo "Hello from B" > greeting.txt
+git add greeting.txt
+git commit -m "Change greeting to B"
+
+git checkout main
+git merge branch-a
+git merge branch-b
+
+cat greeting.txt
+
+cat << 'EOF' > greeting.txt
+Hello from A
+Hello from B
+EOF
+
+git add greeting.txt
+git commit -m "Resolve merge conflict in greeting.txt by keeping both greetings"
+
+OUTPUTS:
+<<<<<<< HEAD
+Hello from A
+=======
+Hello from B
+>>>>>>> branch-b
+
+
+EXPLANATION:
+<<<<<<< HEAD marks the start of the current branch's (main/A) version; ======= separates the two conflicting versions; >>>>>>> branch-b marks the end of the incoming branch's version. Git could not auto-resolve it because both branches modified the exact same line differently
+
+## PART 4, Task 3
+COMMANDS:
+
+OUTPUTS:
+
+EXPLANATION:
+
+## PART 4, Task 4
+COMMANDS:
+
+OUTPUTS:
+
+EXPLANATION:
+
+## PART 4, Task 5
 COMMANDS:
 
 OUTPUTS:
